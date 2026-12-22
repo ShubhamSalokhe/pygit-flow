@@ -1,0 +1,225 @@
+{
+  "name": "pygit-flow",
+  "displayName": "PyGit Flow — Full IDE Git Pro",
+  "description": "All-in-one visual Git Pro suite for VS Code: Merge & Rebase Dialogs, 3-Pane Merge Conflict Resolver, Interactive Rebase, Pull & Push Dialogs, Changelists, Shelve/Unshelve, SVG Git Log Graph, Hunk Staging, Line Markers, Selection History, Worktrees, Submodules, Remotes, Bisect, Reflog, Git Console, Multi-Repo, Insights, Secret Scanner, and Blame Annotate.",
+  "version": "4.0.0",
+  "publisher": "pygit-flow",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "license": "MIT",
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "git-gui",
+    "merge",
+    "rebase",
+    "changelist",
+    "shelve",
+    "commit graph",
+    "git log",
+    "blame",
+    "worktree",
+    "submodule",
+    "bisect",
+    "insights",
+    "secret-scanner",
+    "conventional-commits"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pygit-flow-sidebar",
+          "title": "PyGit Flow",
+          "icon": "media/activity-icon.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "pygit-flow-panel",
+          "title": "Git Log",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "pygit-flow-sidebar": [
+        {
+          "type": "webview",
+          "id": "pygit.commitView",
+          "name": "Commit",
+          "icon": "$(git-commit)"
+        }
+      ],
+      "pygit-flow-panel": [
+        {
+          "type": "webview",
+          "id": "pygit.logView",
+          "name": "Log",
+          "icon": "$(git-branch)"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "pygit.openCommit", "title": "PyGit: Focus Commit Panel", "icon": "$(git-commit)" },
+      { "command": "pygit.openLog", "title": "PyGit: Focus Git Log Panel", "icon": "$(git-branch)" },
+      { "command": "pygit.openInsights", "title": "PyGit: Repository Insights & Hotspots", "icon": "$(graph)" },
+      { "command": "pygit.refresh", "title": "PyGit: Refresh All Views", "icon": "$(refresh)" },
+      { "command": "pygit.initRepo", "title": "PyGit: Initialize Git Repository", "icon": "$(repo-create)" },
+      { "command": "pygit.cloneRepo", "title": "PyGit: Clone Repository…", "icon": "$(repo-clone)" },
+      { "command": "pygit.switchRepo", "title": "PyGit: Switch Active Repository…", "icon": "$(repo)" },
+      { "command": "pygit.branchesPopup", "title": "PyGit: Branches Popup", "icon": "$(git-branch)" },
+      { "command": "pygit.merge", "title": "PyGit: Merge Branch into Current…", "icon": "$(git-merge)" },
+      { "command": "pygit.rebase", "title": "PyGit: Rebase Current Branch onto…", "icon": "$(git-compare)" },
+      { "command": "pygit.interactiveRebase", "title": "PyGit: Interactive Rebase…", "icon": "$(list-ordered)" },
+      { "command": "pygit.continueOperation", "title": "PyGit: Continue Merge / Rebase / Cherry-Pick", "icon": "$(debug-continue)" },
+      { "command": "pygit.skipRebase", "title": "PyGit: Skip Current Rebase Commit", "icon": "$(debug-step-over)" },
+      { "command": "pygit.abortOperation", "title": "PyGit: Abort Merge / Rebase / Cherry-Pick", "icon": "$(circle-slash)" },
+      { "command": "pygit.resolveConflicts", "title": "PyGit: Resolve Merge Conflicts (3-Pane)…", "icon": "$(merge)" },
+      { "command": "pygit.pull", "title": "PyGit: Pull (Dialog)…", "icon": "$(cloud-download)" },
+      { "command": "pygit.updateProject", "title": "PyGit: Update Project (Smart Pull)", "icon": "$(cloud-download)" },
+      { "command": "pygit.fetch", "title": "PyGit: Fetch All Remotes", "icon": "$(sync)" },
+      { "command": "pygit.push", "title": "PyGit: Push Commits (Review Dialog)…", "icon": "$(cloud-upload)" },
+      { "command": "pygit.createBranch", "title": "PyGit: New Branch…", "icon": "$(add)" },
+      { "command": "pygit.createChangelist", "title": "PyGit: New Changelist…", "icon": "$(list-flat)" },
+      { "command": "pygit.fixupCommit", "title": "PyGit: Fixup Commit with Modified Files…", "icon": "$(git-commit)" },
+      { "command": "pygit.stashChanges", "title": "PyGit: Stash Changes…", "icon": "$(archive)" },
+      { "command": "pygit.shelveChanges", "title": "PyGit: Shelve Selected Changes…", "icon": "$(layers)" },
+      { "command": "pygit.createPatch", "title": "PyGit: Create Patch File…", "icon": "$(diff)" },
+      { "command": "pygit.applyPatch", "title": "PyGit: Apply Patch File…", "icon": "$(file-symlink-file)" },
+      { "command": "pygit.openReflog", "title": "PyGit: Reflog (Recover Lost Commits)", "icon": "$(history)" },
+      { "command": "pygit.openConsole", "title": "PyGit: Show Git Console (Command Log)", "icon": "$(terminal)" },
+      { "command": "pygit.bisect", "title": "PyGit: Bisect (Start / Good / Bad / Skip / Reset)…", "icon": "$(search)" },
+      { "command": "pygit.manageWorktrees", "title": "PyGit: Manage Git Worktrees…", "icon": "$(folder-opened)" },
+      { "command": "pygit.manageSubmodules", "title": "PyGit: Manage Git Submodules…", "icon": "$(file-submodule)" },
+      { "command": "pygit.manageRemotes", "title": "PyGit: Manage Git Remotes…", "icon": "$(remote)" },
+      { "command": "pygit.toggleAnnotate", "title": "PyGit: Toggle Git Annotate (Blame)", "icon": "$(person)" },
+      { "command": "pygit.compareBranches", "title": "PyGit: Compare Branch with Current…", "icon": "$(diff)" },
+      { "command": "pygit.compareFileWithBranch", "title": "PyGit: Compare File with Branch / Tag…", "icon": "$(diff)" },
+      { "command": "pygit.fileHistory", "title": "PyGit: Show Current File History", "icon": "$(history)" },
+      { "command": "pygit.selectionHistory", "title": "PyGit: Show History for Selection", "icon": "$(list-selection)" },
+      { "command": "pygit.rollbackFile", "title": "PyGit: Rollback Current File…", "icon": "$(discard)" },
+      { "command": "pygit.nextChange", "title": "PyGit: Next Change Hunk", "icon": "$(arrow-down)" },
+      { "command": "pygit.prevChange", "title": "PyGit: Previous Change Hunk", "icon": "$(arrow-up)" },
+      { "command": "pygit.stageHunk", "title": "PyGit: Stage Hunk at Cursor", "icon": "$(add)" },
+      { "command": "pygit.rollbackHunk", "title": "PyGit: Rollback Hunk at Cursor", "icon": "$(discard)" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "pygit.toggleAnnotate", "when": "editorTextFocus", "group": "navigation" }
+      ],
+      "editor/context": [
+        { "command": "pygit.toggleAnnotate", "group": "pygit@1" },
+        { "command": "pygit.fileHistory", "group": "pygit@2" },
+        { "command": "pygit.selectionHistory", "when": "editorHasSelection", "group": "pygit@3" },
+        { "command": "pygit.compareFileWithBranch", "group": "pygit@4" },
+        { "command": "pygit.stageHunk", "group": "pygit@5" },
+        { "command": "pygit.rollbackHunk", "group": "pygit@6" },
+        { "command": "pygit.rollbackFile", "group": "pygit@7" }
+      ],
+      "view/title": [
+        { "command": "pygit.openInsights", "when": "view == pygit.commitView || view == pygit.logView", "group": "navigation@1" },
+        { "command": "pygit.refresh", "when": "view == pygit.commitView || view == pygit.logView", "group": "navigation@2" },
+        { "command": "pygit.merge", "when": "view == pygit.commitView || view == pygit.logView", "group": "1_ops@1" },
+        { "command": "pygit.rebase", "when": "view == pygit.commitView || view == pygit.logView", "group": "1_ops@2" },
+        { "command": "pygit.pull", "when": "view == pygit.commitView", "group": "1_ops@3" },
+        { "command": "pygit.push", "when": "view == pygit.commitView", "group": "1_ops@4" },
+        { "command": "pygit.openConsole", "when": "view == pygit.commitView || view == pygit.logView", "group": "2_tools@1" },
+        { "command": "pygit.openReflog", "when": "view == pygit.commitView || view == pygit.logView", "group": "2_tools@2" },
+        { "command": "pygit.manageWorktrees", "when": "view == pygit.commitView", "group": "3_admin@1" },
+        { "command": "pygit.manageSubmodules", "when": "view == pygit.commitView", "group": "3_admin@2" },
+        { "command": "pygit.manageRemotes", "when": "view == pygit.commitView", "group": "3_admin@3" }
+      ]
+    },
+    "keybindings": [
+      { "command": "pygit.openCommit", "key": "alt+0", "mac": "cmd+0" },
+      { "command": "pygit.openLog", "key": "alt+9", "mac": "cmd+9" },
+      { "command": "pygit.updateProject", "key": "ctrl+alt+u", "mac": "cmd+alt+u" },
+      { "command": "pygit.push", "key": "ctrl+alt+p", "mac": "cmd+alt+p" },
+      { "command": "pygit.merge", "key": "ctrl+alt+m", "mac": "cmd+alt+m" },
+      { "command": "pygit.rebase", "key": "ctrl+alt+r", "mac": "cmd+alt+r" },
+      { "command": "pygit.toggleAnnotate", "key": "ctrl+alt+b", "mac": "cmd+alt+b", "when": "editorTextFocus" },
+      { "command": "pygit.branchesPopup", "key": "ctrl+alt+g", "mac": "cmd+alt+g" },
+      { "command": "pygit.nextChange", "key": "ctrl+alt+shift+down", "mac": "cmd+alt+shift+down", "when": "editorTextFocus" },
+      { "command": "pygit.prevChange", "key": "ctrl+alt+shift+up", "mac": "cmd+alt+shift+up", "when": "editorTextFocus" }
+    ],
+    "configuration": {
+      "title": "PyGit Flow",
+      "properties": {
+        "pygit.maxLogCommits": {
+          "type": "number",
+          "default": 500,
+          "minimum": 50,
+          "maximum": 5000,
+          "description": "Maximum number of commits loaded in the Git Log panel."
+        },
+        "pygit.defaultUpdateStrategy": {
+          "type": "string",
+          "enum": ["ask", "rebase", "merge"],
+          "default": "ask",
+          "description": "Strategy used by Update Project (Smart Pull)."
+        },
+        "pygit.autoStashOnUpdate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically stash local changes before Update Project and restore afterward."
+        },
+        "pygit.showCommitBadge": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the number of modified files on the PyGit Flow activity bar badge."
+        },
+        "pygit.blameFormat": {
+          "type": "string",
+          "enum": ["compact", "detailed"],
+          "default": "compact",
+          "description": "Annotation density shown when Git Annotate (Blame) is toggled on."
+        },
+        "pygit.lineStatusMarkers": {
+          "type": "string",
+          "enum": ["on", "off"],
+          "default": "on",
+          "description": "Show added/modified/deleted change markers in the editor gutter."
+        },
+        "pygit.protectedBranches": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["main", "master", "production", "release/*"],
+          "description": "Branch patterns highlighted as protected across PyGit Flow."
+        },
+        "pygit.warnOnProtectedBranch": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ask for confirmation before committing directly to a protected branch."
+        },
+        "pygit.commitTemplate": {
+          "type": "string",
+          "default": "",
+          "description": "Default text pre-filled in the commit message composer when empty."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node esbuild.test.mjs && node --test dist-test/*.test.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}
